@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id" data-os="ios" data-t="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Catatan</title>
+<style>
+:root{
+  --tx:#14161a;--mut:rgba(20,22,26,.58);--dng:#e5392b;
+  --glass:rgba(255,255,255,.42);--glass2:rgba(255,255,255,.62);
+  --edge:rgba(255,255,255,.75);--edge2:rgba(255,255,255,.18);
+  --hl:rgba(255,255,255,.7);--sh:rgba(0,0,0,.14);
+  --base:#f2f2f4;
+  --b1:#c4c4cc;--b2:#ffffff;--b3:#b4b4bc;
+  --pri:#111114;--font:-apple-system,"SF Pro Text",system-ui,"Segoe UI",sans-serif;
+  --r:26px;--rd:34px;--blur:26px;
+}
+[data-t=dark]{
+  --tx:#f1f3f7;--mut:rgba(241,243,247,.6);--dng:#ff6b5e;
+  --glass:rgba(30,30,34,.5);--glass2:rgba(70,70,78,.5);
+  --edge:rgba(255,255,255,.22);--edge2:rgba(255,255,255,.04);
+  --hl:rgba(255,255,255,.16);--sh:rgba(0,0,0,.5);
+  --base:#000;
+  --b1:#3c3c42;--b2:#1a1a1e;--b3:#2c2c31;
+  --pri:#fff;
+}
+[data-os=android]{--font:Roboto,"Google Sans",system-ui,sans-serif;--r:18px;--rd:30px;--blur:20px;--pri:#111114}
+[data-os=android][data-t=dark]{--pri:#fff}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--base);color:var(--tx);font:16px/1.5 var(--font);overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+.blobs{position:fixed;inset:0;overflow:hidden;z-index:0}
+.blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.85;animation:fl 22s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:var(--b1)}
+.blobs i:nth-child(2){width:50vmax;height:50vmax;right:-22vmax;top:30%;background:var(--b2);animation-delay:-7s}
+.blobs i:nth-child(3){width:55vmax;height:55vmax;left:-10vmax;bottom:-25vmax;background:var(--b3);animation-delay:-13s}
+@keyframes fl{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
+
+.glass{
+  position:relative;
+  background:linear-gradient(135deg,var(--glass2),var(--glass) 45%,var(--glass));
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(190%) brightness(1.04);
+  backdrop-filter:blur(var(--blur)) saturate(190%) brightness(1.04);
+  border:1px solid var(--edge);
+  border-right-color:var(--edge2);border-bottom-color:var(--edge2);
+  box-shadow:0 10px 30px var(--sh),inset 0 1.5px 0 var(--edge),inset 0 -1px 0 var(--edge2),inset 1px 0 0 var(--edge2);
+}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 18% -10%,rgba(255,255,255,.5),transparent 55%)}
+[data-t=dark] .glass::b
